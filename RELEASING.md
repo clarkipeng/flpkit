@@ -21,7 +21,9 @@ when the first matching workflow publishes it.
 ## Release steps
 
 1. Confirm `scripts/check-release.sh` and `uv run pytest -q` pass.
-2. Update the version and changelog, then merge the release PR.
+2. Bump `version` in `pyproject.toml`, run `uv lock`, and merge the release PR
+   titled `release: X.Y.Z (<what changed>)`. That title is the release note,
+   so name any breaking change in it; `CHANGELOG.md` is not edited by hand.
 3. Create and push an annotated `vX.Y.Z` tag on the merged commit.
 4. Watch the `Publish to PyPI` workflow. Its dedicated `pypi` environment
    exchanges GitHub's OIDC identity for PyPI publishing permission and uploads
