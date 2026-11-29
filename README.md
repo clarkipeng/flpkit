@@ -50,7 +50,7 @@ Every writer then **verifies itself**: it re-reads the saved file and field-matc
   A slot is closed by its slot-index event and its plugin comes before it; FL's own wrappers agree on 3,544 of the 3,545 slot plugins in FL 2026's bundled projects
 - `hide_info_on_open` - turns off the project's info panel, which otherwise opens over FL and holds the foreground until clicked
 
-## One engine, formats as data (0.6.0)
+## One engine, formats as data
 
 Every writer and element reader above flows through ONE generic engine, `flpkit.codec`:
 
@@ -87,13 +87,18 @@ One example of why the live half matters: a note-record flags field of `0` parse
 
 ## Scope, honestly
 
-flpkit models what a composition agent needs: tempo, channels, levels, notes, and captured mixer-effect references.
-It does not decode plugin state or the mixer graph: plugin tuples are captured and spliced as opaque data, while `read()` does not expose a mixer graph. Playlist reading landed in 0.2.0, automation-clip reading in 0.3.0, playlist writing in 0.4.0 (FL-2026 live-verified), automation-point writing in 0.5.0 (readback-identical; byte-identical for FL-authored corpus blobs; live FL round-trip pending).
-Automation clip CREATION (a new curve on a new target) stays out until the target-link bytes are decoded by live minimal-pair experiments.
+flpkit models what a composition agent needs: tempo, channels and their levels, notes, playlist clips, automation points, and captured mixer-effect references.
+It does not decode plugin state or the mixer graph: plugin tuples are captured and spliced as opaque data, and `read()` lists loaded mixer slots but no mixer graph.
+Automation-point writing is not yet confirmed by a live FL round-trip.
+Automation clip creation (a new curve on a new target) stays out until the target-link bytes are decoded by live minimal-pair experiments.
 
 ## Captured plugin references
 
-Plugin references live in `src/flpkit/data/plugins/`. The index maps a plugin name to one JSON record. Each record has `name`, `fl_build`, `kind`, `chunk_hex`, `sha256`, and `captured_on`. Capture pipelines should write that record from an FL-authored plugin tuple, hash the decoded `chunk_hex`, and add its name to the index. flpkit validates the hash before it splices the opaque tuple.
+Plugin references live in `src/flpkit/data/plugins/`.
+The index maps a plugin name to one JSON record.
+Each record has `name`, `fl_build`, `kind`, `chunk_hex`, `sha256`, and `captured_on`, and optionally the `source` it was captured from.
+Capture pipelines should write that record from an FL-authored plugin tuple, hash the decoded `chunk_hex`, and add its name to the index.
+flpkit validates the hash before it splices the opaque tuple.
 
 ## Bring your own note type
 
