@@ -15,5 +15,4 @@ Never regenerate the goldens in `tests/golden/` to make a test pass; `tests/test
 ## Delivery
 
 Open a draft pull request once the checks pass, review the diff before marking it ready, and squash-merge.
-Pass PR bodies and other long text as a file kept outside the repo, for example `gh pr create --body-file "$TMPDIR/pr.md"`, never inline in a shell command.
 Releases follow [RELEASING.md](RELEASING.md).
