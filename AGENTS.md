@@ -1,18 +1,18 @@
 # Repository instructions
 
-Read [TASTE.md](TASTE.md) for how we make decisions before starting work.
-This file gives the repository's commands, workflow, and safety rules; linked docs explain the details.
-Apply TASTE within these rules. Fix conflicting instructions where they are written instead of adding another copy.
+Judgment is in [TASTE.md](TASTE.md); what flpkit does is in [README.md](README.md); this file is the repo's mechanics.
 
-- [README.md](README.md) owns the project overview and setup instructions.
+## Checks
+
+There is no CI on pull requests, so run these before pushing:
+
+- `uv run pytest -q` (the corpus and FL-template tests skip unless FL Studio is installed; `FL_APP` points them at a specific app bundle).
+- `uv run ruff check`
+- `scripts/check-release.sh` when packaging or the public API changed: it builds the sdist and wheel, installs the wheel into a fresh venv and round-trips a golden file.
+
+Never regenerate the goldens in `tests/golden/` to make a test pass; `tests/test_differential.py` explains why.
 
 ## Delivery
 
-Open a draft pull request after the relevant local checks pass.
-Review the changes before marking it ready; merge as one commit (squash) once required checks pass.
-
-## Shell commands
-
-Keep descriptions and other text from being run as commands.
-For example, put a pull request description in `description.md`, then use `gh pr create --body-file description.md`.
-That reads the file as text; it does not run code written inside it.
+Open a draft pull request once the checks pass, review the diff before marking it ready, and squash-merge.
+Releases follow [RELEASING.md](RELEASING.md).
